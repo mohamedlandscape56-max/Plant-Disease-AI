@@ -135,18 +135,23 @@ if uploaded:
             predictions=classifier(image,top_k=3)
         best=predictions[0]
         score=float(best["score"])
+        predicted_label=display_label(best["label"])
+        label_lower=best["label"].lower()
+        healthy=("healthy" in label_lower)
+        confidence_level=("مرتفع نسبيًا" if score >= 0.80 else "متوسط" if score >= CONFIDENCE_THRESHOLD else "منخفض — غير حاسم") if AR else ("High (model score)" if score >= 0.80 else "Moderate" if score >= CONFIDENCE_THRESHOLD else "Low — inconclusive")
         st.subheader(T["result"])
-        st.markdown("**"+T["pred"]+":** "+display_label(best["label"]))
-        st.metric(T["confidence"],f"{score:.1%}")
-        if score < CONFIDENCE_THRESHOLD: st.warning(T["low"])
-        else: st.info(T["prob"])
-        if "healthy" in best["label"].lower():
-            st.markdown("#### "+T["symptoms"])
+        st.markdown("**"+T["pred"]+":** "+predicted_label)
+        st.metric(T["confidence"],f"{score:.1%}",help=("درجة النموذج ليست احتمالًا طبيًا معايرًا." if AR else "Model score is not a calibrated diagnostic probability."))
+        st.write(("مستوى الثقة الظاهري: " if AR else "Confidence band: ")+confidence_level)
+        if score < CONFIDENCE_THRESHOLD:
+            st.warning(T["low"])
+        else:
+            st.info(T["prob"])
+        st.markdown("#### "+T["symptoms"])
+        if healthy:
             st.write(T["healthy"])
         else:
-            label_lower=best["label"].lower()
             matched=next((v for k,v in DISEASE_INFO.items() if k in label_lower),None)
-            st.markdown("#### "+T["symptoms"])
             if matched:
                 st.write(matched[1] if AR else matched[0])
             else:
@@ -155,9 +160,21 @@ if uploaded:
         st.write(T["generic"])
         st.caption(T["disclaimer"])
         with st.expander(T["top"]):
-            for item in predictions:
-                st.write(f"{display_label(item['label'])} — {float(item['score']):.1%}")
+            for rank,item in enumerate(predictions, start=1):
+                st.write(f"{rank}. {display_label(item['label'])} — {float(item['score']):.1%}")
                 st.progress(max(0.0,min(1.0,float(item["score"]))))
+        report_title="تقرير فحص نباتي أولي" if AR else "Preliminary Plant Image Assessment"
+        report=(f"{report_title}\\n"
+                f"Language: {LANG}\\n"
+                f"Predicted class: {predicted_label}\\n"
+                f"Model score: {score:.1%}\\n"
+                f"Confidence band: {confidence_level}\\n"
+                f"Top predictions: " + "; ".join(f"{display_label(p['label'])} ({float(p['score']):.1%})" for p in predictions) + "\\n"
+                f"Limitations: automated image classification; not a confirmed diagnosis.\\n"
+                f"Safe next steps: {T['generic']}\\n"
+                f"{T['disclaimer']}\\n")
+        st.download_button(("⬇️ تنزيل تقرير الفحص" if AR else "⬇️ Download assessment report"),
+                          data=report, file_name="plant_assessment.txt", mime="text/plain")
     except Exception as exc:
         st.error(T["error"])
         st.caption("Technical detail: "+str(exc)[:350])
