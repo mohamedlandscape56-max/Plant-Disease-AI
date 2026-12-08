@@ -44,3 +44,9 @@ Issues, translations, evaluation datasets, and pull requests are welcome. Verify
 
 ## License
 No license has been selected yet. Until one is added, reuse and redistribution permissions are not granted by an open-source license.
+
+
+## Enhanced interface
+The Streamlit interface now provides five language choices, image upload with EXIF orientation correction, top-three class predictions, confidence display, Arabic crop/disease labels, brief reviewed symptom descriptions for selected labels, and conservative first-step guidance. These descriptions are intentionally limited and are not treatment advice.
+
+Run with `streamlit run app.py`. The app requires internet access on first launch to retrieve the model weights.
