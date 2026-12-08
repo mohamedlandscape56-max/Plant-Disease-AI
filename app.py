@@ -106,6 +106,15 @@ DISEASE_INFO = {
 CROP_AR={"Apple":"التفاح","Blueberry":"التوت الأزرق","Cherry":"الكرز","Corn":"الذرة","Grape":"العنب","Orange":"البرتقال","Peach":"الخوخ","Pepper":"الفلفل","Potato":"البطاطس","Raspberry":"التوت","Soybean":"فول الصويا","Squash":"القرع","Strawberry":"الفراولة","Tomato":"الطماطم"}
 DISEASE_AR={"healthy":"سليم","Early blight":"اللفحة المبكرة","Late blight":"اللفحة المتأخرة","Bacterial spot":"التبقع البكتيري","Leaf Mold":"عفن الأوراق","Septoria leaf spot":"تبقع سبتوريا","Target Spot":"التبقع الهدفِي","Yellow Leaf Curl Virus":"فيروس تجعد واصفرار الأوراق","Mosaic Virus":"فيروس موزاييك","Spider mites":"العنكبوت الأحمر","Powdery mildew":"البياض الدقيقي","Rust":"الصدأ","Northern Leaf Blight":"لفحة الأوراق الشمالية","Gray leaf spot":"تبقع الأوراق الرمادي","Black rot":"العفن الأسود","Esca":"مرض إسكا","Leaf scorch":"احتراق الأوراق","Haunglongbing":"اخضرار الحمضيات"}
 
+# Expanded symptom notes (general, non-diagnostic)
+DISEASE_INFO.update({
+"bacterial":("Bacterial diseases may cause water-soaked lesions, spots, or blight; visual overlap with fungal and abiotic injury is common.","قد تسبب الأمراض البكتيرية بقعًا أو نخرًا مائيًا، وتتداخل أعراضها بصريًا مع الفطريات والإجهاد غير الحيوي."),
+"rust":("Rust diseases often produce orange, brown, or reddish pustules, commonly on leaf undersides.","غالبًا ما تظهر أمراض الصدأ كبثرات برتقالية أو بنية أو محمرة، خاصة أسفل الأوراق."),
+"mosaic":("Mosaic-like mottling and distortion can be virus-associated but are not diagnostic by themselves.","قد يرتبط التبرقش والتشوه بالفيروسات، لكنه لا يكفي وحده للتشخيص."),
+"black rot":("Dark necrotic lesions may occur; confirm the host and pattern before attributing a cause.","قد تظهر بقع نخرية داكنة؛ يلزم تأكيد نوع النبات ونمط الأعراض قبل تحديد السبب."),
+"scorch":("Leaf-edge browning can have infectious or noninfectious causes, including heat, salts, or water stress.","قد ينتج احتراق حواف الأوراق عن أسباب مرضية أو غير مرضية مثل الحرارة والملوحة والإجهاد المائي.")
+})
+
 def display_label(raw):
     parts=raw.replace("___"," — ").replace("_"," ").split(" — ")
     if not AR: return " — ".join(parts)
