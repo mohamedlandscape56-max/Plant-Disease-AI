@@ -9,124 +9,158 @@ CONFIDENCE_THRESHOLD = 0.50
 st.set_page_config(page_title="Global Plant Doctor", page_icon="🌿", layout="centered")
 
 LANGS = ["العربية", "English", "Español", "Français", "Português"]
-LANG_CODE = {"العربية":"ar", "English":"en", "Español":"es", "Français":"fr", "Português":"pt"}
-LANG = st.selectbox("🌐 Language / اللغة", LANGS, index=0)
+LANG = st.sidebar.selectbox("🌐 Language / اللغة", LANGS, index=0)
 AR = LANG == "العربية"
 
-UI = {
+TEXT = {
 "العربية": {
-"title":"🌍 الطبيب النباتي العالمي", "subtitle":"أداة أولية لمساعدة المزارعين والهواة على استكشاف احتمالات أمراض النبات من صورة.",
-"scope":"النموذج الحالي يغطي مجموعة محددة من فئات PlantVillage، وليس جميع النباتات أو الأمراض في العالم.",
-"upload":"📷 ارفع صورة ورقة نبات", "caption":"الصورة المرفوعة", "loading":"جارٍ تحليل الصورة… قد يستغرق التحميل الأول دقائق.",
-"result":"النتيجة الأقرب", "pred":"الفئة المتوقعة", "confidence":"ثقة النموذج", "top":"أفضل 3 احتمالات",
-"low":"الثقة منخفضة؛ النتيجة غير مؤكدة. جرّب صورة أوضح وصورة لورقة واحدة.",
-"prob":"هذا تنبؤ آلي وليس تشخيصًا مؤكدًا. افحص النبات والسياق قبل اتخاذ إجراء.",
-"error":"تعذر تحميل النموذج أو تحليل الصورة. تحقق من الإنترنت ثم أعد المحاولة.",
-"warning":"النموذج الحالي محدود ببيانات تدريبه وقد يخطئ مع صور الحقول أو الأنواع غير الممثلة. لا تعتمد عليه وحده لاختيار علاج أو مبيد.",
-"coverage":"التغطية العالمية: واجهة متعددة اللغات ومشروع قابل للتوسع؛ التغطية التشخيصية العالمية تحتاج بيانات متنوعة واختبارات مستقلة.",
+"title":"🌍 الطبيب النباتي العالمي", "subtitle":"فحص أولي لصورة النبات باستخدام نموذج تصنيف آلي.",
+"scope":"النموذج الحالي مدرّب على فئات محدودة من PlantVillage؛ لا يغطي كل المحاصيل أو الأمراض أو ظروف الحقول.",
+"upload":"📷 ارفع صورة ورقة نبات", "caption":"الصورة التي رفعتها", "loading":"جارٍ تحميل النموذج وتحليل الصورة… قد يستغرق التشغيل الأول عدة دقائق.",
+"result":"النتيجة الأقرب", "pred":"الفئة المتوقعة", "confidence":"درجة ثقة النموذج", "top":"عرض أفضل 3 احتمالات",
+"low":"درجة الثقة منخفضة. النتيجة غير حاسمة؛ التقط صورة أوضح لورقة واحدة وأعد المحاولة.",
+"prob":"هذه نتيجة تصنيف آلي وليست تشخيصًا مؤكدًا. قارنها بالأعراض الفعلية وبمعلومات المحصول.",
+"error":"تعذر تشغيل النموذج أو تحليل الصورة. تحقق من الاتصال ثم أعد المحاولة.",
+"warning":"لا تستخدم النتيجة وحدها لاتخاذ قرار علاج أو رش مبيد. قد يخطئ النموذج في صور الحقول أو النباتات غير الموجودة في بيانات التدريب.",
+"coverage":"الهدف دعم مستخدمين من دول متعددة؛ التغطية التشخيصية العالمية تتطلب بيانات متنوعة واختبارات ميدانية مستقلة.",
+"symptoms":"الأعراض/الوصف العام", "care":"خطوات أولية آمنة", "unknown":"لم تتوفر معلومات موثقة خاصة بهذه الفئة داخل التطبيق.",
+"healthy":"يشير تصنيف النموذج إلى فئة سليمة. استمر في المراقبة؛ هذا لا يستبعد إصابة غير ظاهرة.",
+"generic":"اعزل النبات أو الأوراق المشتبه بها عند الإمكان، تجنب نقلها بين النباتات، نظّف الأدوات، وصوّر الأعراض وتطورها. اطلب رأي مختص محلي قبل أي معالجة.",
+"disclaimer":"الإرشادات عامة وليست توصية علاجية أو وصفًا لمبيد.",
 },
 "English": {
-"title":"🌍 Global Plant Doctor", "subtitle":"An early-stage assistant to explore possible plant disease classes from an image.",
-"scope":"The current model covers a limited set of PlantVillage classes—not all plants or diseases worldwide.",
-"upload":"📷 Upload a plant leaf image", "caption":"Uploaded image", "loading":"Analyzing image… first model load may take several minutes.",
-"result":"Closest prediction", "pred":"Predicted class", "confidence":"Model confidence", "top":"Top 3 predictions",
-"low":"Confidence is low; this prediction is uncertain. Try a clearer photo showing one leaf.",
-"prob":"This is an AI prediction, not a confirmed diagnosis. Consider the plant and field context before acting.",
-"error":"Could not load the model or analyze the image. Check your connection and retry.",
-"warning":"The current model is limited by its training data and may fail on field images or unrepresented species. Do not use it alone to choose a treatment or pesticide.",
-"coverage":"Global ambition: multilingual interface and extensible project; global diagnostic coverage requires diverse datasets and independent validation.",
+"title":"🌍 Global Plant Doctor", "subtitle":"An initial image-based assessment powered by an image-classification model.",
+"scope":"The current model recognizes a limited set of PlantVillage classes; it does not cover every crop, disease, or field condition.",
+"upload":"📷 Upload a plant leaf image", "caption":"Uploaded image", "loading":"Loading model and analyzing… first run may take several minutes.",
+"result":"Closest prediction", "pred":"Predicted class", "confidence":"Model confidence", "top":"Show top 3 predictions",
+"low":"Confidence is low and the result is inconclusive. Take a clearer photo of one leaf and retry.",
+"prob":"This is an automated classification, not a confirmed diagnosis. Compare it with visible symptoms and crop context.",
+"error":"The model could not be loaded or the image analyzed. Check your connection and retry.",
+"warning":"Do not use this result alone to decide on treatment or pesticide application. The model may fail on field photos or plants absent from training data.",
+"coverage":"The project aims to serve multiple regions; global diagnostic coverage requires diverse datasets and independent field validation.",
+"symptoms":"Symptoms / general description", "care":"Safe first steps", "unknown":"No class-specific reviewed information is available in this app.",
+"healthy":"The model predicts a healthy class. Continue monitoring; this does not rule out an unseen or early-stage problem.",
+"generic":"Where practical, separate suspect material, avoid moving it between plants, clean tools, and document symptoms over time. Consult a local qualified expert before treatment.",
+"disclaimer":"General guidance only—not a treatment recommendation or pesticide prescription.",
 },
 "Español": {
-"title":"🌍 Doctor Mundial de Plantas", "subtitle":"Asistente inicial para explorar posibles enfermedades de plantas a partir de una imagen.",
-"scope":"El modelo actual cubre un conjunto limitado de clases de PlantVillage, no todas las plantas ni enfermedades del mundo.",
-"upload":"📷 Subir imagen de una hoja", "caption":"Imagen subida", "loading":"Analizando… la primera carga puede tardar varios minutos.",
-"result":"Predicción más probable", "pred":"Clase prevista", "confidence":"Confianza del modelo", "top":"3 predicciones principales",
-"low":"La confianza es baja; el resultado es incierto. Pruebe una foto más clara de una sola hoja.",
-"prob":"Es una predicción de IA, no un diagnóstico confirmado. Considere la planta y el contexto antes de actuar.",
+"title":"🌍 Doctor Global de Plantas","subtitle":"Evaluación inicial de una imagen mediante clasificación automática.",
+"scope":"El modelo reconoce clases limitadas de PlantVillage; no cubre todos los cultivos, enfermedades ni condiciones de campo.",
+"upload":"📷 Subir imagen de una hoja","caption":"Imagen subida","loading":"Cargando y analizando… la primera ejecución puede tardar varios minutos.",
+"result":"Predicción más cercana","pred":"Clase prevista","confidence":"Confianza del modelo","top":"Ver las 3 principales",
+"low":"Confianza baja; resultado no concluyente. Pruebe una foto más clara de una sola hoja.",
+"prob":"Es una clasificación automática, no un diagnóstico confirmado. Compare con síntomas y contexto.",
 "error":"No se pudo cargar el modelo o analizar la imagen. Compruebe la conexión e inténtelo de nuevo.",
-"warning":"El modelo está limitado por sus datos de entrenamiento y puede fallar con fotos de campo o especies no representadas. No lo use por sí solo para elegir tratamientos o pesticidas.",
-"coverage":"Objetivo global: interfaz multilingüe y ampliable; la cobertura diagnóstica mundial requiere datos diversos y validación independiente.",
+"warning":"No use este resultado por sí solo para decidir tratamientos o pesticidas. Puede fallar con fotos de campo o plantas no incluidas en los datos.",
+"coverage":"La cobertura mundial requiere conjuntos de datos diversos y validación de campo independiente.",
+"symptoms":"Síntomas / descripción","care":"Primeros pasos seguros","unknown":"No hay información revisada específica para esta clase.",
+"healthy":"El modelo predice una clase sana. Continúe observando; no descarta problemas no visibles.",
+"generic":"Separe material sospechoso si es posible, no lo traslade entre plantas, limpie herramientas y documente los síntomas. Consulte a un especialista local antes de tratar.",
+"disclaimer":"Orientación general; no es una recomendación de tratamiento ni de pesticidas.",
 },
 "Français": {
-"title":"🌍 Docteur mondial des plantes", "subtitle":"Assistant préliminaire pour explorer les maladies possibles à partir d’une image.",
-"scope":"Le modèle actuel couvre un ensemble limité de classes PlantVillage, pas toutes les plantes ni maladies du monde.",
-"upload":"📷 Importer une photo de feuille", "caption":"Image importée", "loading":"Analyse en cours… le premier chargement peut prendre plusieurs minutes.",
-"result":"Prédiction la plus probable", "pred":"Classe prédite", "confidence":"Confiance du modèle", "top":"Top 3 des prédictions",
-"low":"La confiance est faible; le résultat est incertain. Essayez une photo plus nette d’une seule feuille.",
-"prob":"Il s’agit d’une prédiction IA, pas d’un diagnostic confirmé. Tenez compte de la plante et du contexte.",
+"title":"🌍 Docteur mondial des plantes","subtitle":"Évaluation préliminaire d’image par classification automatique.",
+"scope":"Le modèle reconnaît un nombre limité de classes PlantVillage et ne couvre pas toutes les cultures, maladies ou conditions de terrain.",
+"upload":"📷 Importer une photo de feuille","caption":"Image importée","loading":"Chargement et analyse… la première exécution peut prendre plusieurs minutes.",
+"result":"Prédiction la plus proche","pred":"Classe prédite","confidence":"Confiance du modèle","top":"Afficher les 3 principales",
+"low":"Confiance faible; résultat non concluant. Essayez une photo plus nette d’une seule feuille.",
+"prob":"Classification automatique, pas diagnostic confirmé. Comparez aux symptômes et au contexte.",
 "error":"Impossible de charger le modèle ou d’analyser l’image. Vérifiez la connexion et réessayez.",
-"warning":"Le modèle est limité par ses données d’entraînement et peut échouer sur des photos de terrain ou des espèces absentes. Ne l’utilisez pas seul pour choisir un traitement ou pesticide.",
-"coverage":"Ambition mondiale : interface multilingue et extensible; une couverture diagnostique mondiale exige des données variées et une validation indépendante.",
+"warning":"N’utilisez pas ce résultat seul pour choisir un traitement ou pesticide. Le modèle peut échouer sur des photos de terrain ou espèces absentes des données.",
+"coverage":"Une couverture mondiale exige des données variées et une validation indépendante sur le terrain.",
+"symptoms":"Symptômes / description","care":"Premières mesures sûres","unknown":"Aucune information spécifique validée pour cette classe dans l’application.",
+"healthy":"Le modèle prédit une classe saine. Continuez la surveillance; cela n’exclut pas un problème invisible.",
+"generic":"Si possible, isolez les parties suspectes, évitez leur transfert, nettoyez les outils et documentez l’évolution. Consultez un spécialiste local avant tout traitement.",
+"disclaimer":"Conseils généraux, pas une prescription de traitement ou de pesticide.",
 },
 "Português": {
-"title":"🌍 Doutor Global das Plantas", "subtitle":"Assistente inicial para explorar possíveis doenças vegetais a partir de uma imagem.",
-"scope":"O modelo atual cobre um conjunto limitado de classes PlantVillage, não todas as plantas ou doenças do mundo.",
-"upload":"📷 Enviar imagem de uma folha", "caption":"Imagem enviada", "loading":"Analisando… o primeiro carregamento pode levar alguns minutos.",
-"result":"Previsão mais provável", "pred":"Classe prevista", "confidence":"Confiança do modelo", "top":"3 principais previsões",
-"low":"A confiança é baixa; o resultado é incerto. Tente uma foto mais nítida de uma única folha.",
-"prob":"É uma previsão de IA, não um diagnóstico confirmado. Considere a planta e o contexto antes de agir.",
+"title":"🌍 Doutor Global das Plantas","subtitle":"Avaliação inicial de imagem com classificação automatizada.",
+"scope":"O modelo reconhece classes limitadas do PlantVillage; não abrange todas as culturas, doenças ou condições de campo.",
+"upload":"📷 Enviar imagem de uma folha","caption":"Imagem enviada","loading":"Carregando e analisando… a primeira execução pode demorar alguns minutos.",
+"result":"Previsão mais próxima","pred":"Classe prevista","confidence":"Confiança do modelo","top":"Ver as 3 principais",
+"low":"Confiança baixa; resultado inconclusivo. Tente uma foto mais nítida de uma única folha.",
+"prob":"Classificação automática, não diagnóstico confirmado. Compare com sintomas e contexto.",
 "error":"Não foi possível carregar o modelo ou analisar a imagem. Verifique a conexão e tente novamente.",
-"warning":"O modelo é limitado pelos dados de treino e pode falhar em fotos de campo ou espécies não representadas. Não o use sozinho para escolher tratamento ou pesticida.",
-"coverage":"Objetivo global: interface multilíngue e extensível; cobertura diagnóstica mundial exige dados diversos e validação independente.",
+"warning":"Não use o resultado sozinho para decidir tratamentos ou pesticidas. O modelo pode falhar em fotos de campo ou plantas ausentes dos dados.",
+"coverage":"Cobertura global exige dados diversos e validação independente em campo.",
+"symptoms":"Sintomas / descrição","care":"Primeiros passos seguros","unknown":"Não há informação específica revisada para esta classe no aplicativo.",
+"healthy":"O modelo prevê uma classe saudável. Continue monitorando; isso não exclui problemas invisíveis.",
+"generic":"Se possível, separe material suspeito, evite transferi-lo, limpe ferramentas e registre os sintomas. Consulte um especialista local antes de tratar.",
+"disclaimer":"Orientação geral; não é recomendação de tratamento ou pesticida.",
 }
 }
-T = UI[LANG]
-st.title(T["title"])
-st.write(T["subtitle"])
-st.info(T["scope"])
-st.caption(T["coverage"])
+T = TEXT[LANG]
+
+# Curated symptom summaries for a few frequently encountered PlantVillage labels.
+DISEASE_INFO = {
+"early blight":("Brown target-like spots, often with concentric rings; older leaves may yellow.","قد تظهر بقع بنية حلقية على الأوراق الأكبر عمرًا وقد يصاحبها اصفرار."),
+"late blight":("Water-soaked, rapidly enlarging dark lesions; high humidity can favor spread.","بقع داكنة مائية سريعة الاتساع، وقد تزيد الرطوبة من انتشارها."),
+"bacterial spot":("Small dark lesions that may develop yellow halos; appearance varies by host.","بقع داكنة صغيرة قد تحيط بها هالة صفراء، وتختلف حسب العائل."),
+"powdery mildew":("A pale, powder-like coating may develop on leaf surfaces.","قد تظهر طبقة مسحوقية فاتحة على سطح الأوراق."),
+"leaf mold":("Yellow areas on upper leaf surfaces may correspond to olive or gray growth beneath.","قد يظهر اصفرار أعلى الورقة مع نمو زيتوني أو رمادي أسفلها."),
+"septoria":("Numerous small spots, sometimes with pale centers and dark margins.","بقع عديدة صغيرة قد يكون وسطها فاتحًا وحوافها داكنة."),
+"yellow leaf curl":("Leaf curling and yellowing can occur; symptoms alone are not definitive.","قد يحدث التفاف واصفرار للأوراق، ولا تكفي الأعراض وحدها للتأكيد."),
+"spider mites":("Fine stippling or bronzing may be visible; webbing can occur in heavier infestations.","قد يظهر تنقيط دقيق أو برونزي على الأوراق وقد تتكون خيوط عند اشتداد الإصابة."),
+"healthy":("The model assigned the image to a healthy class.","صنّف النموذج الصورة ضمن فئة سليمة.")
+}
+CROP_AR={"Apple":"التفاح","Blueberry":"التوت الأزرق","Cherry":"الكرز","Corn":"الذرة","Grape":"العنب","Orange":"البرتقال","Peach":"الخوخ","Pepper":"الفلفل","Potato":"البطاطس","Raspberry":"التوت","Soybean":"فول الصويا","Squash":"القرع","Strawberry":"الفراولة","Tomato":"الطماطم"}
+DISEASE_AR={"healthy":"سليم","Early blight":"اللفحة المبكرة","Late blight":"اللفحة المتأخرة","Bacterial spot":"التبقع البكتيري","Leaf Mold":"عفن الأوراق","Septoria leaf spot":"تبقع سبتوريا","Target Spot":"التبقع الهدفِي","Yellow Leaf Curl Virus":"فيروس تجعد واصفرار الأوراق","Mosaic Virus":"فيروس موزاييك","Spider mites":"العنكبوت الأحمر","Powdery mildew":"البياض الدقيقي","Rust":"الصدأ","Northern Leaf Blight":"لفحة الأوراق الشمالية","Gray leaf spot":"تبقع الأوراق الرمادي","Black rot":"العفن الأسود","Esca":"مرض إسكا","Leaf scorch":"احتراق الأوراق","Haunglongbing":"اخضرار الحمضيات"}
+
+def display_label(raw):
+    parts=raw.replace("___"," — ").replace("_"," ").split(" — ")
+    if not AR: return " — ".join(parts)
+    crop=parts[0]
+    crop=CROP_AR.get(crop,crop)
+    disease=parts[1] if len(parts)>1 else ""
+    for en,ar in DISEASE_AR.items():
+        disease=disease.replace(en,ar)
+    return crop + (" — "+disease if disease else "")
 
 @st.cache_resource(show_spinner=False)
 def load_classifier():
     return pipeline("image-classification", model=MODEL_ID, revision=MODEL_REVISION, device=-1)
 
-AR_LABELS = {
-"Apple":"التفاح","Blueberry":"التوت الأزرق","Cherry":"الكرز","Corn":"الذرة",
-"Grape":"العنب","Orange":"البرتقال","Peach":"الخوخ","Pepper":"الفلفل",
-"Potato":"البطاطس","Raspberry":"التوت","Soybean":"فول الصويا","Squash":"القرع",
-"Strawberry":"الفراولة","Tomato":"الطماطم","healthy":"سليم",
-"Early blight":"اللفحة المبكرة","Late blight":"اللفحة المتأخرة",
-"Bacterial spot":"التبقع البكتيري","Leaf Mold":"عفن الأوراق",
-"Septoria leaf spot":"تبقع أوراق سبتوريا","Target Spot":"التبقع الهدفِي",
-"Yellow Leaf Curl Virus":"فيروس تجعد واصفرار الأوراق","Mosaic Virus":"فيروس موزاييك",
-"Spider mites":"أضرار العنكبوت الأحمر","Powdery mildew":"البياض الدقيقي",
-"Rust":"الصدأ","Cercospora":"سيركوسبورا","Common rust":"الصدأ الشائع",
-"Northern Leaf Blight":"لفحة الأوراق الشمالية","Gray leaf spot":"تبقع الأوراق الرمادي",
-"Black rot":"العفن الأسود","Esca":"مرض إسكا","Leaf scorch":"احتراق الأوراق",
-"Haunglongbing":"اخضرار الحمضيات"
-}
-def pretty_label(label):
-    cleaned = label.replace("___", " — ").replace("_", " ")
-    if AR:
-        for en, ar in AR_LABELS.items():
-            cleaned = cleaned.replace(en, ar)
-        if "healthy" in label.lower():
-            cleaned = cleaned.replace("healthy", "سليم")
-    return cleaned
+st.title(T["title"])
+st.write(T["subtitle"])
+st.info(T["scope"])
+st.caption(T["coverage"])
+uploaded=st.file_uploader(T["upload"],type=["jpg","jpeg","png","webp"])
 
-uploaded = st.file_uploader(T["upload"], type=["jpg","jpeg","png","webp"])
 if uploaded:
     try:
-        img = ImageOps.exif_transpose(Image.open(uploaded)).convert("RGB")
-        st.image(img, caption=T["caption"], use_container_width=True)
+        image=ImageOps.exif_transpose(Image.open(uploaded)).convert("RGB")
+        st.image(image,caption=T["caption"],use_container_width=True)
         with st.spinner(T["loading"]):
-            classifier = load_classifier()
-            predictions = classifier(img, top_k=3)
-        top = predictions[0]
-        score = float(top["score"])
+            classifier=load_classifier()
+            predictions=classifier(image,top_k=3)
+        best=predictions[0]
+        score=float(best["score"])
         st.subheader(T["result"])
-        st.markdown(f"**{T['pred']}:** {pretty_label(top['label'])}")
-        st.metric(T["confidence"], f"{score:.1%}")
-        if score < CONFIDENCE_THRESHOLD:
-            st.warning(T["low"])
+        st.markdown("**"+T["pred"]+":** "+display_label(best["label"]))
+        st.metric(T["confidence"],f"{score:.1%}")
+        if score < CONFIDENCE_THRESHOLD: st.warning(T["low"])
+        else: st.info(T["prob"])
+        if "healthy" in best["label"].lower():
+            st.markdown("#### "+T["symptoms"])
+            st.write(T["healthy"])
         else:
-            st.info(T["prob"])
+            label_lower=best["label"].lower()
+            matched=next((v for k,v in DISEASE_INFO.items() if k in label_lower),None)
+            st.markdown("#### "+T["symptoms"])
+            if matched:
+                st.write(matched[1] if AR else matched[0])
+            else:
+                st.write(T["unknown"])
+        st.markdown("#### "+T["care"])
+        st.write(T["generic"])
+        st.caption(T["disclaimer"])
         with st.expander(T["top"]):
-            for p in predictions:
-                st.write(f"{pretty_label(p['label'])}: {float(p['score']):.1%}")
-                st.progress(min(max(float(p["score"]),0.0),1.0))
-    except Exception:
+            for item in predictions:
+                st.write(f"{display_label(item['label'])} — {float(item['score']):.1%}")
+                st.progress(max(0.0,min(1.0,float(item["score"]))))
+    except Exception as exc:
         st.error(T["error"])
+        st.caption("Technical detail: "+str(exc)[:350])
 
 st.divider()
 st.warning(T["warning"])
