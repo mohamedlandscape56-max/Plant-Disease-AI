@@ -143,11 +143,14 @@ st.title(T["title"])
 st.write(T["subtitle"])
 st.info(T["scope"])
 st.caption(T["coverage"])
+camera_label = "📸 التقط صورة بالكاميرا" if AR else "📸 Capture with camera"
+camera_image = st.camera_input(camera_label)
 uploaded=st.file_uploader(T["upload"],type=["jpg","jpeg","png","webp"])
+image_source = camera_image if camera_image is not None else uploaded
 
-if uploaded:
+if image_source:
     try:
-        image=ImageOps.exif_transpose(Image.open(uploaded)).convert("RGB")
+        image=ImageOps.exif_transpose(Image.open(image_source)).convert("RGB")
         st.image(image,caption=T["caption"],use_container_width=True)
         with st.spinner(T["loading"]):
             classifier=load_classifier()
