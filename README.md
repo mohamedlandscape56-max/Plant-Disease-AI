@@ -1,52 +1,57 @@
-# Plant Disease AI 🌿 | الطبيب النباتي العالمي
+---
+title: Plant Clinic Diagnosis API
+emoji: 🌿
+colorFrom: green
+colorTo: lime
+sdk: docker
+app_port: 7860
+pinned: false
+---
 
-Multilingual AI-assisted plant image classification prototype. نموذج أولي متعدد اللغات لتصنيف صور النباتات.
+# Plant Clinic | عيادة النبات
 
-## Features | المميزات
-- Streamlit image-upload interface.
-- Languages: العربية، English، Español، Français، Português.
-- Image classification using Hugging Face Transformers model: `neghani/plantvillage-mobilenetv2`.
-- Top-3 predicted classes and confidence scores.
-- EXIF orientation correction and Arabic display labels for common classes.
-- Confidence warning and explicit limitations.
+Multilingual AI-assisted plant image classification prototype and Android client.
 
-## Run locally | التشغيل محليًا
+## API deployment (Hugging Face Spaces)
 
-```bash
-python -m venv .venv
-# Windows:
-.venv\\Scripts\\activate
-# macOS/Linux:
-source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
-```
+This repository includes a Docker-based FastAPI service for the Android client. Create a **new Docker Space** on Hugging Face, then select **Import from GitHub** and connect this repository. The Space builds from the root `Dockerfile` and exposes port `7860`.
 
-The first inference may download model weights and can take several minutes. A working internet connection is required on first load.
+After the Space finishes building, open its **Logs** and wait for the model to download and load. Verify:
+- `https://YOUR-SPACE.hf.space/health` returns JSON with status `ok`.
+- `https://YOUR-SPACE.hf.space/docs` displays the API documentation.
 
-## Deploy | النشر
-Deploy as a Streamlit Community Cloud app:
-1. Connect this GitHub repository.
-2. Set the main file path to `app.py`.
-3. Deploy; allow the first run to download model dependencies and weights.
+The first model download can take several minutes. Keep the Space storage persistent if that option is available. CPU inference may be slow, and free hardware may sleep or have resource limits.
 
-## Important limitations | تنبيه مهم
-This model is based on a limited PlantVillage label set. It does **not** cover every crop, cultivar, disease, region, or real-world field condition. Confidence is not a calibrated probability of disease. Treat output as an exploratory prediction—not a confirmed diagnosis—and do not choose pesticides or treatments based on it alone. Validate results with local agricultural experts and field-tested data.
+## Connect the Android debug build
 
-## Roadmap
-- Evaluate accuracy on independent field images and additional geographic datasets.
-- Add crop/species selection and a robust unknown/out-of-scope response.
-- Improve Arabic disease-name mapping and localized expert-reviewed guidance.
-- Add tests, model-card details, and a suitable open-source license.
+In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**:
+- Name: `API_BASE_URL`
+- Value: the Space base URL, for example `https://YOUR-SPACE.hf.space` (no trailing slash)
 
-## Contributions
-Issues, translations, evaluation datasets, and pull requests are welcome. Verify dataset licensing and avoid uploading identifiable or sensitive images.
+Then run **Actions → Android build → Run workflow**. The workflow injects this URL into the Flutter build using `--dart-define`. If the secret is empty, the app will report that the API is not configured.
+
+## API contract
+
+- `GET /health`
+- `POST /api/v1/diagnose` with multipart field `image`
+- Accepted formats: JPEG, PNG, WebP
+- Maximum upload: 8 MB
+- Returns top-three model labels and raw model scores.
+
+**Security and cost note:** this prototype API is public and currently has no user authentication or abuse protection. Use it only for controlled testing; do not publish the app broadly or attach paid infrastructure until authentication, quotas, monitoring, and privacy controls are added. Do not upload confidential images.
+
+## Existing Streamlit prototype
+
+The original Streamlit web app remains available separately. Its entry point is `app.py`; it is not the Android REST API.
+
+## Model limitations
+
+The model uses a limited PlantVillage label set and may not recognize many crops, diseases, nutrient problems, pests, or real field conditions. Scores are not calibrated probabilities. Treat results as preliminary screening—not a confirmed diagnosis or pesticide recommendation. Confirm important findings with a qualified local agricultural specialist.
+
+## Android project
+
+The Flutter client is in `mobile/flutter_app`. See `mobile/ANDROID_NEXT_STEPS.md` for remaining release work. The current workflow creates a debug APK for testing, not a signed Google Play release.
 
 ## License
+
 No license has been selected yet. Until one is added, reuse and redistribution permissions are not granted by an open-source license.
-
-
-## Enhanced interface
-The Streamlit interface now provides five language choices, image upload with EXIF orientation correction, top-three class predictions, confidence display, Arabic crop/disease labels, brief reviewed symptom descriptions for selected labels, and conservative first-step guidance. These descriptions are intentionally limited and are not treatment advice.
-
-Run with `streamlit run app.py`. The app requires internet access on first launch to retrieve the model weights.
