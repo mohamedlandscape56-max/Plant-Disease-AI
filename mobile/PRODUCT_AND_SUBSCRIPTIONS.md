@@ -1,4 +1,4 @@
-# Plant Disease AI — Android app roadmap
+# Plant Clinic — Android app roadmap
 
 Product decision: no advertising. Prepare optional subscriptions for a future release.
 
