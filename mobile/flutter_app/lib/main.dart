@@ -13,7 +13,7 @@ class PlantDiseaseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    title: 'Plant Disease AI',
+    title: 'Plant Clinic',
     theme: ThemeData(colorSchemeSeed: const Color(0xFF287A43), useMaterial3: true),
     home: const DiagnosisPage(),
   );
@@ -67,7 +67,7 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
 
   @override
   Widget build(BuildContext context) {
-    final title = ar ? 'الطبيب النباتي الذكي' : 'Plant Disease AI';
+    final title = ar ? 'عيادة النبات' : 'Plant Clinic';
     return Directionality(
       textDirection: ar ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
