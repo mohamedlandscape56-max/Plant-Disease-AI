@@ -124,7 +124,8 @@ DISEASE_INFO.update({
 "leaf blight":("Blight generally describes rapidly expanding tissue death and can have fungal, bacterial, or environmental causes.","يشير اللفح عادةً إلى موت نسيجي متسع، وقد تكون أسبابه فطرية أو بكتيرية أو بيئية."),
 "downy mildew":("Downy mildew may show angular yellow patches above and downy growth beneath in humid conditions; lookalikes occur.","قد يظهر البياض الزغبي كبقع صفراء محددة مع نمو زغبي أسفل الورقة في الرطوبة، وله أعراض مشابهة لأسباب أخرى.")
 })
-\ndef display_label(raw):
+
+def display_label(raw):
     parts=raw.replace("___"," — ").replace("_"," ").split(" — ")
     if not AR: return " — ".join(parts)
     crop=parts[0]
