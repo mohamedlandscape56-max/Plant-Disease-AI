@@ -1,1 +1,1 @@
-streamlit\nPillow\nnumpy\n
+streamlit\nPillow\ntransformers\ntorch\n
