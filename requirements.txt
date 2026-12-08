@@ -1,1 +1,4 @@
-streamlit\nPillow\ntransformers\ntorch\n
+streamlit==1.41.1
+Pillow==11.1.0
+transformers==4.46.3
+torch==2.5.1
