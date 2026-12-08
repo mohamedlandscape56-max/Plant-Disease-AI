@@ -1,5 +1,5 @@
-name: plant_disease_ai
-description: Ad-free plant disease screening app
+name: plant_clinic
+description: Plant Clinic — ad-free plant health screening
 publish_to: "none"
 version: 1.0.0+1
 environment:
