@@ -164,15 +164,15 @@ if uploaded:
                 st.write(f"{rank}. {display_label(item['label'])} — {float(item['score']):.1%}")
                 st.progress(max(0.0,min(1.0,float(item["score"]))))
         report_title="تقرير فحص نباتي أولي" if AR else "Preliminary Plant Image Assessment"
-        report=(f"{report_title}\\n"
-                f"Language: {LANG}\\n"
-                f"Predicted class: {predicted_label}\\n"
-                f"Model score: {score:.1%}\\n"
-                f"Confidence band: {confidence_level}\\n"
-                f"Top predictions: " + "; ".join(f"{display_label(p['label'])} ({float(p['score']):.1%})" for p in predictions) + "\\n"
-                f"Limitations: automated image classification; not a confirmed diagnosis.\\n"
-                f"Safe next steps: {T['generic']}\\n"
-                f"{T['disclaimer']}\\n")
+        report=(f"{report_title}\n"
+                f"Language: {LANG}\n"
+                f"Predicted class: {predicted_label}\n"
+                f"Model score: {score:.1%}\n"
+                f"Confidence band: {confidence_level}\n"
+                f"Top predictions: " + "; ".join(f"{display_label(p['label'])} ({float(p['score']):.1%})" for p in predictions) + "\n"
+                f"Limitations: automated image classification; not a confirmed diagnosis.\n"
+                f"Safe next steps: {T['generic']}\n"
+                f"{T['disclaimer']}\n")
         st.download_button(("⬇️ تنزيل تقرير الفحص" if AR else "⬇️ Download assessment report"),
                           data=report, file_name="plant_assessment.txt", mime="text/plain")
     except Exception as exc:
