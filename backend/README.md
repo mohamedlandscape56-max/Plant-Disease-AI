@@ -1,4 +1,4 @@
-# Plant Disease AI inference API
+# Plant Clinic inference API
 
 The Flutter client expects `POST /api/v1/diagnose` with multipart field `image`, returning JSON:
 `{"predictions":[{"label":"...","score":0.0}],"model_version":"...","disclaimer":"..."}`.
