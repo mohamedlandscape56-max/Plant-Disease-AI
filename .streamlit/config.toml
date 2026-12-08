@@ -1,1 +1,1 @@
-[server]\nheadless = true\n\n[browser]\ngatherUsageStats = false\n
+[theme]\nbase = "light"\nprimaryColor = "#2E7D32"\n\n[server]\nheadless = true\n\n[browser]\ngatherUsageStats = false\n
