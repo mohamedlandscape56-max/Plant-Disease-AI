@@ -145,7 +145,7 @@ if uploaded:
         best=predictions[0]
         score=float(best["score"])
         predicted_label=display_label(best["label"])
-        label_lower=best["label"].lower()
+        label_lower=best["label"].lower().replace("___"," ").replace("_"," ").replace("-", " ")
         healthy=("healthy" in label_lower)
         confidence_level=("مرتفع نسبيًا" if score >= 0.80 else "متوسط" if score >= CONFIDENCE_THRESHOLD else "منخفض — غير حاسم") if AR else ("High (model score)" if score >= 0.80 else "Moderate" if score >= CONFIDENCE_THRESHOLD else "Low — inconclusive")
         st.subheader(T["result"])
