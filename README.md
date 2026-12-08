@@ -1,35 +1,46 @@
-# Plant Disease AI 🌿
+# Plant Disease AI 🌿 | الطبيب النباتي العالمي
 
-AI-powered plant disease detection from images, designed for international use and multilingual support.
+Multilingual AI-assisted plant image classification prototype. نموذج أولي متعدد اللغات لتصنيف صور النباتات.
 
-## العربية
+## Features | المميزات
+- Streamlit image-upload interface.
+- Languages: العربية، English، Español، Français، Português.
+- Image classification using Hugging Face Transformers model: `neghani/plantvillage-mobilenetv2`.
+- Top-3 predicted classes and confidence scores.
+- EXIF orientation correction and Arabic display labels for common classes.
+- Confidence warning and explicit limitations.
 
-مشروع مفتوح المصدر يهدف إلى تطوير أداة ذكاء اصطناعي تساعد في التعرف على أمراض النباتات من الصور، مع دعم اللغة العربية والتوسع لخدمة مستخدمين من دول ومناطق مختلفة.
+## Run locally | التشغيل محليًا
 
-## Project goals
+```bash
+python -m venv .venv
+# Windows:
+.venv\\Scripts\\activate
+# macOS/Linux:
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-- Image-based plant disease identification.
-- Arabic and English interface/documentation, with a structure that can support more languages.
-- Support for plant species and disease datasets from different regions.
-- Clear results with confidence information where the underlying model supports it.
-- Educational guidance and recommendations that should be validated against reliable agricultural sources.
+The first inference may download model weights and can take several minutes. A working internet connection is required on first load.
 
-## Important
+## Deploy | النشر
+Deploy as a Streamlit Community Cloud app:
+1. Connect this GitHub repository.
+2. Set the main file path to `app.py`.
+3. Deploy; allow the first run to download model dependencies and weights.
 
-This repository is a project in development. Detection quality depends on the model, training data, image quality, and supported plant/disease classes. Results are not a substitute for diagnosis by a qualified agricultural specialist.
+## Important limitations | تنبيه مهم
+This model is based on a limited PlantVillage label set. It does **not** cover every crop, cultivar, disease, region, or real-world field condition. Confidence is not a calibrated probability of disease. Treat output as an exploratory prediction—not a confirmed diagnosis—and do not choose pesticides or treatments based on it alone. Validate results with local agricultural experts and field-tested data.
 
-## Planned development
+## Roadmap
+- Evaluate accuracy on independent field images and additional geographic datasets.
+- Add crop/species selection and a robust unknown/out-of-scope response.
+- Improve Arabic disease-name mapping and localized expert-reviewed guidance.
+- Add tests, model-card details, and a suitable open-source license.
 
-1. Organize the application and model pipeline.
-2. Add Arabic/English language switching.
-3. Prepare a dataset and evaluation workflow covering multiple regions.
-4. Build an accessible image-upload and prediction interface.
-5. Document model limitations and responsible use.
-
-## Contributing
-
-Issues, dataset suggestions, translations, and code contributions are welcome. Please ensure datasets and images are appropriately licensed and respect privacy.
+## Contributions
+Issues, translations, evaluation datasets, and pull requests are welcome. Verify dataset licensing and avoid uploading identifiable or sensitive images.
 
 ## License
-
-A license has not yet been selected. Please add a license before accepting or distributing contributions under specific terms.
+No license has been selected yet. Until one is added, reuse and redistribution permissions are not granted by an open-source license.
