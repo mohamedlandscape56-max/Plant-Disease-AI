@@ -115,7 +115,16 @@ DISEASE_INFO.update({
 "scorch":("Leaf-edge browning can have infectious or noninfectious causes, including heat, salts, or water stress.","قد ينتج احتراق حواف الأوراق عن أسباب مرضية أو غير مرضية مثل الحرارة والملوحة والإجهاد المائي.")
 })
 
-def display_label(raw):
+# Additional class-level notes; these describe patterns, not definitive diagnoses.
+DISEASE_INFO.update({
+"anthracnose":("Anthracnose can produce sunken dark lesions on leaves, stems, or fruit; signs differ by host and pathogen.","قد يسبب الأنثراكنوز بقعًا داكنة غائرة على الأوراق أو السيقان أو الثمار، وتختلف العلامات حسب العائل والمسبب."),
+"cercospora":("Cercospora-like leaf spots may be circular with pale centers and darker margins; confirmation requires context.","قد تكون بقع السيركوسبورا دائرية بوسط فاتح وحواف داكنة؛ ويلزم سياق النبات لتأكيد السبب."),
+"scab":("Scab symptoms may include rough, corky, or dark lesions on leaves or fruit depending on host.","قد تشمل أعراض الجرب بقعًا خشنة أو فلينية أو داكنة على الأوراق أو الثمار بحسب النبات."),
+"canker":("Canker-like lesions are localized damaged areas on woody tissue; inspect bark, branches, and progression.","تظهر التقرحات كمواضع تلف محددة في الأنسجة الخشبية؛ افحص القلف والأفرع وتطور الإصابة."),
+"leaf blight":("Blight generally describes rapidly expanding tissue death and can have fungal, bacterial, or environmental causes.","يشير اللفح عادةً إلى موت نسيجي متسع، وقد تكون أسبابه فطرية أو بكتيرية أو بيئية."),
+"downy mildew":("Downy mildew may show angular yellow patches above and downy growth beneath in humid conditions; lookalikes occur.","قد يظهر البياض الزغبي كبقع صفراء محددة مع نمو زغبي أسفل الورقة في الرطوبة، وله أعراض مشابهة لأسباب أخرى.")
+})
+\ndef display_label(raw):
     parts=raw.replace("___"," — ").replace("_"," ").split(" — ")
     if not AR: return " — ".join(parts)
     crop=parts[0]
